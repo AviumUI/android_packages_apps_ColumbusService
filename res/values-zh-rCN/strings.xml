@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: The Proton AOSP Project
+  SPDX-FileCopyrightText: TheParasiteProject
+  SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">快速敲击</string>
+    <string name="quick_settings_label">快速敲击</string>
+    <string name="settings_entry_title">快速敲击</string>
+    <string name="settings_entry_summary_on">开启 / <xliff:g id="action" example="Take screenshot">%1$s</xliff:g></string>
+    <string name="settings_entry_summary_off">关闭</string>
+    <string name="settings_search_keywords">快速敲击, 背部敲击, 敲击, 手势, 辅助, Quick Tap, back tap</string>
+    <string name="setting_enabled_title">使用快速敲击</string>
+    <string name="setting_footer_content">要执行操作，请在手机背部中间快速敲击两次</string>
+    <string name="setting_sensitivity_title">灵敏度</string>
+    <string name="setting_sensitivity_light">轻触</string>
+    <string name="setting_sensitivity_heavy">重按</string>
+    <string name="setting_haptic_intensity_title">振动反馈强度</string>
+    <string name="setting_haptic_intensity_light">轻微</string>
+    <string name="setting_haptic_intensity_strong">强烈</string>
+    <string name="setting_screen_off_title">允许在熄屏时使用</string>
+    <string name="setting_screen_off_summary">会增加误触的几率</string>
+    <string name="setting_screen_off_blocked_summary">已被当前操作屏蔽</string>
+    <string name="setting_action_title" product="default">双击手机背面以</string>
+    <string name="setting_action_title" product="device">双击设备背面以</string>
+    <string name="setting_action_title" product="tablet">双击平板背面以</string>
+    <string name="launch_settings_activity_title">快速敲击设置</string>
+    <string name="setting_app_selection_help_text" product="default">请选择双击手机背面时开启的应用。若所选应用被卸载，“快速敲击”将自动禁用，直至重新选择应用。</string>
+    <string name="setting_app_selection_help_text" product="device">请选择双击设备背面时开启的应用。若所选应用被卸载，“快速敲击”将自动禁用，直至重新选择应用。</string>
+    <string name="setting_app_selection_help_text" product="tablet">请选择双击平板背面时开启的应用。若所选应用被卸载，“快速敲击”将自动禁用，直至重新选择应用。</string>
+    <string name="setting_app_shortcut_selection_help_text">选择通过快速敲击打开此应用时要启动的快捷方式。</string>
+    <string name="setting_app_shortcut_selection_help_text_disabled">@string/setting_app_selection_help_text_disabled</string>
+    <string name="radio_button_extra_widget_a11y_label"><xliff:g id="action">%1$s</xliff:g> 设置</string>
+    <string name="setting_action_launch_summary_no_selection">未选择应用</string>
+    <string name="setting_action_launch_summary_not_installed">应用未安装</string>
+    <string name="action_screenshot_name">截取屏幕</string>
+    <string name="action_assistant_name">打开语音助手</string>
+    <string name="action_contextual_search_name">根据屏幕内容搜索</string>
+    <string name="action_silence_call_name">静音来电</string>
+    <string name="action_media_name">播放或暂停媒体</string>
+    <string name="action_notifications_name">显示通知</string>
+    <string name="action_overview_name">查看最近的应用</string>
+    <string name="action_camera_name">打开相机</string>
+    <string name="action_power_menu_name">打开电源菜单</string>
+    <string name="action_mute_name">静音来电和通知</string>
+    <string name="action_flashlight_name">开关手电筒</string>
+    <string name="action_screen_name">唤醒或熄灭屏幕</string>
+    <string name="action_launch_name">打开应用</string>
+    <string name="gesture_detected">检测到背部敲击</string>
+
+</resources>
