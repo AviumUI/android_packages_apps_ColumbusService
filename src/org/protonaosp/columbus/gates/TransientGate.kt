@@ -22,4 +22,9 @@ abstract class TransientGate(context: Context, handler: Handler) : Gate(context,
         setBlocking(true)
         resetGateHandler.postDelayed(resetGate, millis)
     }
+
+    override fun onGateDeactivated() {
+        resetGateHandler.removeCallbacks(resetGate)
+        setBlocking(false)
+    }
 }

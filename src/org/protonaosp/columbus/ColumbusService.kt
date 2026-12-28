@@ -127,7 +127,11 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
 
         // Stop sensor and controller
         controller?.stopListening()
-        sensor?.stopListening()
+        sensor?.close()
+        sensor = null
+
+        // Clear any pending handler callbacks
+        handler?.removeCallbacksAndMessages(null)
 
         // Release wakelock if held
         if (wakelock?.isHeld == true) {
@@ -210,11 +214,10 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
 
     private fun updateScreenCallback() {
         val allowScreenOff = prefs?.getAllowScreenOff(this) ?: return
+        val shouldListen = !allowScreenOff || action?.canRunWhenScreenOff() == false
 
         // Listen if either condition *can't* run when screen is off
-        if (
-            (!allowScreenOff || action?.canRunWhenScreenOff() == false) && !screenCallbackRegistered
-        ) {
+        if (shouldListen && !screenCallbackRegistered) {
             val filter =
                 IntentFilter().apply {
                     addAction(Intent.ACTION_SCREEN_ON)
@@ -223,7 +226,7 @@ class ColumbusService : Service(), SharedPreferences.OnSharedPreferenceChangeLis
             dlog(TAG, "Listening to screen on/off events")
             registerReceiver(screenCallback, filter)
             screenCallbackRegistered = true
-        } else if (screenCallbackRegistered) {
+        } else if (!shouldListen && screenCallbackRegistered) {
             dlog(TAG, "Stopped listening to screen on/off events")
             unregisterReceiver(screenCallback)
             screenCallbackRegistered = false

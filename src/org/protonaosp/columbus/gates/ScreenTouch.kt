@@ -41,6 +41,7 @@ class ScreenTouch(context: Context, val handler: Handler) : Gate(context, handle
                 when (motionEvent.actionMasked) {
                     MotionEvent.ACTION_DOWN,
                     MotionEvent.ACTION_MOVE -> {
+                        handler.removeCallbacks(clearBlocking)
                         setBlocking(true)
                     }
                     MotionEvent.ACTION_UP,
@@ -74,6 +75,7 @@ class ScreenTouch(context: Context, val handler: Handler) : Gate(context, handle
     }
 
     fun stopListeningForTouch() {
+        handler.removeCallbacks(clearBlocking)
         setBlocking(false)
         dispose()
         inputEventReceiver = null

@@ -16,7 +16,7 @@ import com.android.systemui.shared.system.InputChannelCompat
 import com.android.systemui.shared.system.InputMonitorCompat
 import org.protonaosp.columbus.TAG
 
-class SystemKeyPress(context: Context, handler: Handler) : Gate(context, handler, 2) {
+class SystemKeyPress(context: Context, private val handler: Handler) : Gate(context, handler, 2) {
     private val clearBlocking = Runnable { setBlocking(false) }
     private val blockingKeys =
         setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_POWER)
@@ -34,6 +34,7 @@ class SystemKeyPress(context: Context, handler: Handler) : Gate(context, handler
 
                 when (keyEvent.action) {
                     KeyEvent.ACTION_DOWN -> {
+                        handler.removeCallbacks(clearBlocking)
                         setBlocking(true)
                     }
                     KeyEvent.ACTION_UP -> {
@@ -69,6 +70,7 @@ class SystemKeyPress(context: Context, handler: Handler) : Gate(context, handler
     }
 
     fun stopListeningForKeyPress() {
+        handler.removeCallbacks(clearBlocking)
         setBlocking(false)
         dispose()
         inputEventReceiver = null

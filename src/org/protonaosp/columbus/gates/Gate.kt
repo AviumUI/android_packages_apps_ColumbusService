@@ -8,6 +8,7 @@ package org.protonaosp.columbus.gates
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import java.util.LinkedHashSet
 import org.protonaosp.columbus.R
 
@@ -15,6 +16,7 @@ abstract class Gate(var context: Context, handler: Handler, handlerType: Int) {
     private var active: Boolean = false
     private var isBlocked: Boolean = false
     private val listeners = LinkedHashSet<Listener>()
+    private val notifyToken = Any()
     private var notifyHandler: Handler =
         if (handlerType == 2) {
             Handler.createAsync(Looper.getMainLooper())
@@ -44,13 +46,17 @@ abstract class Gate(var context: Context, handler: Handler, handlerType: Int) {
             return
         }
         active = false
+        notifyHandler.removeCallbacksAndMessages(notifyToken)
         onDeactivate()
+        onGateDeactivated()
     }
+
+    protected open fun onGateDeactivated() {}
 
     private fun notifyListeners() {
         if (!active) return
         for (it in listeners) {
-            notifyHandler.post { it.onGateChanged(this) }
+            notifyHandler.postAtTime({ it.onGateChanged(this) }, notifyToken, SystemClock.uptimeMillis())
         }
     }
 

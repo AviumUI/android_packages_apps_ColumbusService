@@ -110,4 +110,9 @@ class APSensor(val context: Context, var sensitivity: Float, val handler: Handle
         this.sensitivity = sensitivity
         callback.updateSensitivity()
     }
+
+    override fun close() {
+        stopListening()
+        tap.tflite?.close()
+    }
 }

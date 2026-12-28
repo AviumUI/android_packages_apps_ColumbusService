@@ -64,17 +64,21 @@ class CHRESensor(val context: Context, var sensitivity: Float, val handler: Hand
             if (listening) {
                 val contextHubManager = contextHubManager ?: return
                 val callback = callback ?: return
-                client = contextHubManager.createClient(contextHubManager.contextHubs[0], callback)
+                val contextHub = contextHubManager.contextHubs.firstOrNull() ?: return
+                client?.close()
+                client = contextHubManager.createClient(contextHub, callback)
 
                 val msg = ContextHubMessages.RecognizerStart()
                 // Only report events to AP if gesture is halfway done
                 msg.sensitivity = sensitivity
 
                 sendNanoappMsg(ContextHubMessages.RECOGNIZER_START, MessageNano.toByteArray(msg))
-                setListening(true)
+                this@CHRESensor.setListening(true)
             } else {
                 sendNanoappMsg(ContextHubMessages.RECOGNIZER_STOP, ByteArray(0))
-                setListening(false)
+                client?.close()
+                client = null
+                this@CHRESensor.setListening(false)
             }
         }
 
@@ -120,5 +124,9 @@ class CHRESensor(val context: Context, var sensitivity: Float, val handler: Hand
     override fun updateSensitivity(sensitivity: Float) {
         this.sensitivity = sensitivity
         callback?.updateSensitivity()
+    }
+
+    override fun close() {
+        stopListening()
     }
 }

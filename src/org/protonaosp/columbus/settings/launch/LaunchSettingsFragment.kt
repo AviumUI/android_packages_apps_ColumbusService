@@ -120,7 +120,7 @@ class LaunchSettingsFragment :
             return
         }
 
-        for (i in 0 until preferenceCount) {
+        for (i in preferenceCount - 1 downTo 0) {
             val pref = applistCategory.getPreference(i)
 
             val prefKey = pref.key

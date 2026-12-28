@@ -80,6 +80,10 @@ class ColumbusController(val context: Context, val sensor: ColumbusSensor, val h
         if (!sensor.isListening()) {
             activateGates()
             sensor.startListening()
+            if (!sensor.isListening()) {
+                deactivateGates()
+                return false
+            }
             return true
         }
         return false
